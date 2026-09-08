@@ -3,12 +3,23 @@ import { useState } from "react";
 import { credStyles } from "@/styles/login";
 import { globalStyles } from "@/styles/global";
 import { router } from "expo-router";
+import { createUser } from "@/storage/repository";
 
 export default function CreateAccount(){
     const [userName, setUserName] = useState('');
     const [userEmail, setUserEmail] = useState('');
     const [password, setPassword] = useState('');
     const [confPassword, setConfPassword] = useState('');
+
+    const addAccount = async () => {
+        if(password === confPassword && userName.length > 0 && userEmail.length > 0){ //! Need to create better validation, this is just to test the api
+            await createUser(userName, userEmail, password);
+            //console.log(password);
+            router.push("/(tabs)")
+        } else {
+            console.log("Error creating account"); // This should be a visual, this is just a placeholder for now
+        }
+    }
     return(
         <View style={credStyles.container}>
             <Text style={globalStyles.title}>On<Text>Shift</Text></Text>
@@ -38,7 +49,7 @@ export default function CreateAccount(){
                     placeholderTextColor={'#8484847b'}
                     value={confPassword}
                     onChangeText={setConfPassword}></TextInput>
-                <TouchableOpacity style={credStyles.button} onPress={() => router.push("/(tabs)")}>
+                <TouchableOpacity style={credStyles.button} onPress={() => addAccount()}>
                     <Text style={credStyles.buttonText}>Create Account</Text>
                 </TouchableOpacity>
                 <TouchableOpacity accessibilityRole="link" onPress={() => router.push("/login")}>

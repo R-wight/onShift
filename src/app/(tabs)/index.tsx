@@ -11,12 +11,16 @@ import { useCallback, useState, useMemo, useEffect } from 'react';
 import { useFocusEffect } from 'expo-router';
 import  ShiftInfo  from '@/Components/shiftInfo'
 import * as Clipboard from 'expo-clipboard';
+import { getUsers, testAPI } from "@/storage/repository";
 
 // useFocusEffect is used to update the shifts when switching between tabs
 // It loads the shifts whenever the home screen comes into focus
 //Can use ScrollView instead of view if want to scroll
 
 export default function Index() {
+
+getUsers();
+testAPI();
 
   // this function finds the next pay day to display on screen and to give a filter to the
   // shown past shifts
@@ -123,6 +127,7 @@ const payDay = useMemo(() => {
   return (
     <View style={globalStyles.contWithHeader}>
       <Text style={globalStyles.title}>On<Text>Shift</Text></Text>
+      <Text style={styles.animateText}>Welcome, test-name</Text>
       <HomeStatistics payDay={payDay} totalHours={totalHours ?? 0}/>
       <ScrollView style={{width: "100%"}} contentContainerStyle={{alignItems: "center"}} > 
         <TouchableOpacity style={styles.button} onPress={handleStartEndShift}>
@@ -174,6 +179,12 @@ const styles = StyleSheet.create({
     backgroundColor: 'beige',
     padding: 10,
     borderRadius: 100,
-
   },
+  animateText: {
+    fontSize: 18,
+    fontWeight: "bold",
+    color: 'white',
+    marginTop: 10,
+    marginLeft: 15
+  }
 });
