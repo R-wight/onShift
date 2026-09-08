@@ -3,7 +3,7 @@ import { useState } from "react";
 import { credStyles } from "@/styles/login";
 import { globalStyles } from "@/styles/global";
 import { router } from "expo-router";
-import { createUser } from "@/storage/repository";
+import { createUser, getUsers } from "@/storage/repository";
 
 export default function CreateAccount(){
     const [userName, setUserName] = useState('');

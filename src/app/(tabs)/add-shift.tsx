@@ -11,7 +11,7 @@ import {
     View,
 } from "react-native";
 import DateTimePicker from '@react-native-community/datetimepicker'
-import { addShift } from "@/storage/shifts";
+import { addShift } from "@/storage/repository";
 import { Ionicons } from "@expo/vector-icons";
 
 export default function AddShiftsScreen() {
@@ -37,13 +37,13 @@ export default function AddShiftsScreen() {
             Alert.alert('Error', "That date is after the current date");
             return;
         }
-        await addShift({
-            name,
-            date: date,
-            startTime: timeStart,
-            endTime: timeEnd
-        });
-
+        // await addShift({
+        //     name,
+        //     date: date,
+        //     startTime: timeStart,
+        //     endTime: timeEnd
+        // });
+        await addShift(name, date, timeStart, timeEnd);
         setName('');
         setDate(new Date);
         setTimeStart(new Date);

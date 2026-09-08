@@ -3,10 +3,19 @@ import { useState } from "react";
 import { globalStyles } from "@/styles/global";
 import { credStyles } from "@/styles/login"
 import { router } from "expo-router";
+import { getUsers, signOn } from "@/storage/repository";
 
 export default function Login() {
     const [userName, setUserName] = useState('');
     const [password, setPassword] = useState('');
+
+    const signIn = async () => {
+        const isLoggedIn = await signOn(userName, password);
+        console.log("Success?", isLoggedIn);
+        if(isLoggedIn.name){
+            router.push("/(tabs)");
+        }
+    }
     return(
         <View style={credStyles.container}>
             <Text style={globalStyles.title}>On<Text>Shift</Text></Text>
@@ -23,7 +32,7 @@ export default function Login() {
                     placeholderTextColor={'#8484847b'}
                     value={password}
                     onChangeText={setPassword}></TextInput>
-                <TouchableOpacity style={credStyles.button}>
+                <TouchableOpacity style={credStyles.button} onPress={() => signIn()}>
                     <Text style={credStyles.buttonText}>Login</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={credStyles.button} onPress={() => router.push("/create-account")}>
