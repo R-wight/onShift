@@ -1,7 +1,3 @@
-# Welcome to your Expo app 👋
-
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
-
 # OnShift
 
 **OnShift** is a simple time-tracking app designed to help you keep track of your working hours.
